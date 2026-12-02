@@ -1,0 +1,10 @@
+# Se mod_rewrite estiver habilitado na raiz, roteie para public/
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^(assets|uploads)(/.*)?$ public/$1$2 [L]
+RewriteRule ^ public/index.php [QSA,L]
+</IfModule>
